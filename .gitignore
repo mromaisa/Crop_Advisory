@@ -1,0 +1,10 @@
+#Adding the folder to be excluded from the env to run in different environments
+
+#1. virtual environment
+adv_venv/
+
+#2. Python environment 
+__pycache__/
+
+#3. Environment files if added in future
+.env

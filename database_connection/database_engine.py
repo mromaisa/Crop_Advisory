@@ -1,26 +1,26 @@
-from sqlalchemy import URL, create_engine, text
+from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker
 
-DATABASE_URL = URL.create(
-    "mssql+pyodbc",
-    host=r"localhost\SQLEXPRESS01",
-    port=1433,
-    database="Crop_Advisory",
-    query={
-        "driver": "ODBC Driver 18 for SQL Server",
-        "TrustServerCertificate": "yes",  # Often needed for local/self-signed certs
-    },
+from models.model import Base
+
+DATABASE_URL = (
+    "mssql+pyodbc://USER:PASSWORD@SERVER/DATABASE"
+    "?driver=ODBC+Driver+18+for+SQL+Server"
+    "&TrustServerCertificate=yes"
 )
 
-engine = create_engine(DATABASE_URL)
+engine = create_engine(
+    DATABASE_URL,
+    echo=True,
+    pool_pre_ping=True
+)
 
-#Testing the Connection for our app with the database
-#Uncomment this commented code to test your connection with your database
+SessionLocal = sessionmaker(
+    bind=engine,
+    autoflush=False,
+    expire_on_commit=False
+)
 
-# with engine.connect() as conn:
-#     # 1. Add parentheses () to execute the method
-#     val = conn.execute(text("SELECT 1")).scalar()
-#     print("Query result:", val)
 
-#     # 2. Check the active database name (and server instance)
-#     info = conn.execute(text("SELECT @@SERVERNAME, DB_NAME()")).fetchone()
-#     print(f"Connected to server: {info[0]}, database: {info[1]}")
+def create_database_tables():
+    Base.metadata.create_all(bind=engine)

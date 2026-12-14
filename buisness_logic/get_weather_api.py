@@ -1,5 +1,5 @@
 import requests
-from models.weather import LocationAPIRequest, WeatherLocationAPIResponse
+from schema.weather import LocationAPIRequest, WeatherLocationAPIResponse
 
 def get_data_external_api(location_data: LocationAPIRequest) -> WeatherLocationAPIResponse:
     #Documenting the api address to get the location longitude and latitudes and the weather api to get the current weather temperature, humidity and wind speed

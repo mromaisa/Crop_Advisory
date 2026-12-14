@@ -195,6 +195,7 @@ class Farm(Base):
         Integer, primary_key=True, autoincrement=True
     )
 
+
     farmer_id: Mapped[int] = mapped_column(
         ForeignKey("farmer.farmer_id", ondelete="NO ACTION"),
         nullable=False
@@ -213,12 +214,8 @@ class Farm(Base):
         Numeric(10, 2), nullable=False
     )
 
-    farm_type: Mapped[str] = mapped_column(
-        String(50), nullable=False
-    )
-
     established_date: Mapped[date | None] = mapped_column(
-        Date, nullable=True
+        Date, nullable=True, server_default=func.getdate()
     )
 
     farmer: Mapped["Farmer"] = relationship(
@@ -272,20 +269,20 @@ class WeatherRecord(Base):
     )
 
     record_date: Mapped[date] = mapped_column(
-        Date, nullable=False
+        Date, nullable=False, server_default=func.getdate()
     )
 
     avg_temp_c: Mapped[float] = mapped_column(
         Numeric(5, 2), nullable=False
     )
 
-    min_temp_c: Mapped[float] = mapped_column(
-        Numeric(5, 2), nullable=False
-    )
+    # min_temp_c: Mapped[float] = mapped_column(
+    #     Numeric(5, 2), nullable=False
+    # )
 
-    max_temp_c: Mapped[float] = mapped_column(
-        Numeric(5, 2), nullable=False
-    )
+    # max_temp_c: Mapped[float] = mapped_column(
+    #     Numeric(5, 2), nullable=False
+    # )
 
     rainfall_mm: Mapped[float] = mapped_column(
         Numeric(8, 2), nullable=False
@@ -293,10 +290,6 @@ class WeatherRecord(Base):
 
     humidity_pct: Mapped[float] = mapped_column(
         Numeric(5, 2), nullable=False
-    )
-
-    sunshine_hours: Mapped[float | None] = mapped_column(
-        Numeric(5, 2), nullable=True
     )
 
     location: Mapped["Location"] = relationship(
@@ -313,8 +306,8 @@ class WeatherRecord(Base):
 
     __table_args__ = (
         CheckConstraint(
-            "min_temp_c <= avg_temp_c AND avg_temp_c <= max_temp_c",
-            name="chk_weather_temperature_order"
+            "avg_temp_c BETWEEN -50 AND 60",
+            name="chk_weather_avg_temp"
         ),
         CheckConstraint(
             "rainfall_mm >= 0",

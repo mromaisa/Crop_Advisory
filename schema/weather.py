@@ -2,12 +2,12 @@ from pydantic import BaseModel, Field, ConfigDict
 from datetime import datetime
 
 class WeatherRequest(BaseModel):
-    id: int = Field(...)
+    location_id: int = Field(...)
+    season_id: int = Field(...)
     average_temp: float = Field(...)
-    min_temp: float = Field(...)
-    max_temp: float = Field(...)
     rainfall: float = Field(...)
     humidity: float = Field(...)
+    # sunshine_hours: float = Field(...)
 
 class WeatherResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)

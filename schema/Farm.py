@@ -17,6 +17,10 @@ class FarmProfileForm(BaseModel):
             raise ValueError("Sample date cannot be in the future.")
         return value  
 
+class FarmCreationFarmService(BaseModel):
+    farm_name: str = Field(..., min_length=1)
+    area_acres: float = Field(..., gt=0, description="Write the area acres in acres")
+
 # Farm Response
 class FarmResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
